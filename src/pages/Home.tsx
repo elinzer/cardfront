@@ -13,25 +13,22 @@ export default function Home({ onGetStarted }: HomeProps) {
         Create, share, and collect amazing cards
       </p>
 
-      <button
-        onClick={onGetStarted}
-        className="px-8 py-4 text-xl bg-lapis_lazuli text-wheat border-none rounded-lg cursor-pointer hover:bg-lapis_lazuli-600 transition-colors focus:outline-none focus:ring-2 focus:ring-rust focus:ring-offset-2 focus:ring-offset-wheat"
-      >
+      <button onClick={onGetStarted} className="btn-cta">
         Get Started
       </button>
 
       <div className="mt-16 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-8 max-w-4xl w-full">
-        <div className="p-6 bg-english_violet rounded-lg border-2 border-rust shadow-md">
+        <div className="feature-card">
           <h3 className="text-rust text-xl font-semibold mb-2">Create</h3>
           <p className="text-wheat">Design your own unique cards</p>
         </div>
 
-        <div className="p-6 bg-english_violet rounded-lg border-2 border-rust shadow-md">
+        <div className="feature-card">
           <h3 className="text-rust text-xl font-semibold mb-2">Share</h3>
           <p className="text-wheat">Share cards with friends and family</p>
         </div>
 
-        <div className="p-6 bg-english_violet rounded-lg border-2 border-rust shadow-md">
+        <div className="feature-card">
           <h3 className="text-rust text-xl font-semibold mb-2">Collect</h3>
           <p className="text-wheat">Build your card collection</p>
         </div>

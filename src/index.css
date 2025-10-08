@@ -23,3 +23,59 @@ body {
   -moz-osx-font-smoothing: grayscale;
   min-width: 320px;
 }
+
+@layer components {
+  /* Primary button - used for main actions */
+  .btn-primary {
+    @apply w-full py-3 px-4 text-lg font-medium;
+    @apply bg-english_violet text-wheat border-none rounded cursor-pointer;
+    @apply hover:bg-english_violet-600 transition-colors;
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+    @apply focus:outline-none focus:ring-2 focus:ring-rust focus:ring-offset-2 focus:ring-offset-wheat;
+  }
+
+  /* Secondary button - used for navbar and CTAs */
+  .btn-secondary {
+    @apply px-4 py-2 text-base;
+    @apply bg-lapis_lazuli text-wheat border-none rounded cursor-pointer;
+    @apply hover:bg-lapis_lazuli-600 transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-rust focus:ring-offset-2;
+  }
+
+  /* Large CTA button - for hero sections */
+  .btn-cta {
+    @apply px-8 py-4 text-xl;
+    @apply bg-lapis_lazuli text-wheat border-none rounded-lg cursor-pointer;
+    @apply hover:bg-lapis_lazuli-600 transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-rust focus:ring-offset-2 focus:ring-offset-wheat;
+  }
+
+  /* Form input fields */
+  .form-input {
+    @apply w-full p-3 text-base;
+    @apply bg-white text-black border-2 border-english_violet rounded;
+    @apply focus:outline-none focus:ring-2 focus:ring-rust focus:border-transparent;
+  }
+
+  /* Form labels */
+  .form-label {
+    @apply block mb-2 font-medium text-black;
+  }
+
+  /* Link-style buttons */
+  .link-button {
+    @apply bg-transparent border-none text-lapis_lazuli font-semibold underline cursor-pointer;
+    @apply hover:text-lapis_lazuli-600;
+    @apply focus:outline-none focus:ring-2 focus:ring-rust rounded;
+  }
+
+  /* Feature cards */
+  .feature-card {
+    @apply p-6 bg-english_violet rounded-lg border-2 border-rust shadow-md;
+  }
+
+  /* Error message */
+  .error-message {
+    @apply text-rust font-semibold mb-4 p-2 bg-rust-900 border border-rust rounded;
+  }
+}

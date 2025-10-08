@@ -1,4 +1,5 @@
-import { useState, FormEvent } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { authService } from '../services/authService';
 import type { SignUpCredentials } from '../services/authService';
 
@@ -44,7 +45,7 @@ export default function SignUp({ onSuccess, onSwitchToLogin }: SignUpProps) {
       <h2 className="text-left text-3xl font-bold mb-4 text-english_violet">Sign Up</h2>
       <form onSubmit={handleSubmit} className="flex flex-col">
         <div className="mb-4">
-          <label htmlFor="username" className="block mb-2 font-medium text-black">
+          <label htmlFor="username" className="form-label">
             Username
           </label>
           <input
@@ -53,12 +54,12 @@ export default function SignUp({ onSuccess, onSwitchToLogin }: SignUpProps) {
             value={credentials.username}
             onChange={(e) => setCredentials({ ...credentials, username: e.target.value })}
             required
-            className="w-full p-3 text-base bg-white text-black border-2 border-english_violet rounded focus:outline-none focus:ring-2 focus:ring-rust focus:border-transparent"
+            className="form-input"
           />
         </div>
 
         <div className="mb-4">
-          <label htmlFor="email" className="block mb-2 font-medium text-black">
+          <label htmlFor="email" className="form-label">
             Email
           </label>
           <input
@@ -67,12 +68,12 @@ export default function SignUp({ onSuccess, onSwitchToLogin }: SignUpProps) {
             value={credentials.email}
             onChange={(e) => setCredentials({ ...credentials, email: e.target.value })}
             required
-            className="w-full p-3 text-base bg-white text-black border-2 border-english_violet rounded focus:outline-none focus:ring-2 focus:ring-rust focus:border-transparent"
+            className="form-input"
           />
         </div>
 
         <div className="mb-4">
-          <label htmlFor="password" className="block mb-2 font-medium text-black">
+          <label htmlFor="password" className="form-label">
             Password
           </label>
           <input
@@ -81,12 +82,12 @@ export default function SignUp({ onSuccess, onSwitchToLogin }: SignUpProps) {
             value={credentials.password}
             onChange={(e) => setCredentials({ ...credentials, password: e.target.value })}
             required
-            className="w-full p-3 text-base bg-white text-black border-2 border-english_violet rounded focus:outline-none focus:ring-2 focus:ring-rust focus:border-transparent"
+            className="form-input"
           />
         </div>
 
         <div className="mb-4">
-          <label htmlFor="password2" className="block mb-2 font-medium text-black">
+          <label htmlFor="password2" className="form-label">
             Confirm Password
           </label>
           <input
@@ -95,12 +96,12 @@ export default function SignUp({ onSuccess, onSwitchToLogin }: SignUpProps) {
             value={credentials.password2}
             onChange={(e) => setCredentials({ ...credentials, password2: e.target.value })}
             required
-            className="w-full p-3 text-base bg-white text-black border-2 border-english_violet rounded focus:outline-none focus:ring-2 focus:ring-rust focus:border-transparent"
+            className="form-input"
           />
         </div>
 
         {error && (
-          <div className="text-rust font-semibold mb-4 p-2 bg-rust-900 border border-rust rounded">
+          <div className="error-message">
             {error}
           </div>
         )}
@@ -108,7 +109,7 @@ export default function SignUp({ onSuccess, onSwitchToLogin }: SignUpProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 px-4 text-lg font-medium bg-english_violet text-wheat border-none rounded cursor-pointer hover:bg-english_violet-600 transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rust focus:ring-offset-2 focus:ring-offset-wheat"
+          className="btn-primary"
         >
           {loading ? 'Signing up...' : 'Sign Up'}
         </button>
@@ -118,7 +119,7 @@ export default function SignUp({ onSuccess, onSwitchToLogin }: SignUpProps) {
         Already have an account?{' '}
         <button
           onClick={onSwitchToLogin}
-          className="bg-transparent border-none text-lapis_lazuli font-semibold underline cursor-pointer hover:text-lapis_lazuli-600 focus:outline-none focus:ring-2 focus:ring-rust rounded"
+          className="link-button"
         >
           Login
         </button>
