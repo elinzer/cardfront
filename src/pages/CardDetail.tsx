@@ -10,6 +10,7 @@ function CardDetail({ cardId, onBack }: CardDetailProps) {
   const [card, setCard] = useState<Card | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showingFront, setShowingFront] = useState(true);
 
   useEffect(() => {
     const fetchCard = async () => {
@@ -61,27 +62,62 @@ function CardDetail({ cardId, onBack }: CardDetailProps) {
       <div className="flex flex-col md:flex-row gap-8">
         {/* Card Image */}
         <div className="md:w-1/3">
-          {card.image_url ? (
-            <img
-              src={card.image_url}
-              alt={card.name}
-              className="w-full h-auto rounded-lg shadow-xl"
-            />
+          {/* Show flip button for double-sided cards */}
+          {card.is_double_sided && (
+            <button
+              onClick={() => setShowingFront(!showingFront)}
+              className="mb-4 w-full bg-rust text-white py-2 px-4 rounded-lg hover:opacity-80 transition-opacity font-semibold"
+            >
+              {showingFront ? 'Show Back Face ↻' : 'Show Front Face ↻'}
+            </button>
+          )}
+
+          {/* Display current face image */}
+          {showingFront ? (
+            card.image_url ? (
+              <img
+                src={card.image_url}
+                alt={card.name}
+                className="w-full h-auto rounded-lg shadow-xl"
+              />
+            ) : (
+              <div className="w-full aspect-[3/4] bg-gray-200 rounded-lg flex items-center justify-center">
+                <span className="text-gray-500">No image available</span>
+              </div>
+            )
           ) : (
-            <div className="w-full aspect-[3/4] bg-gray-200 rounded-lg flex items-center justify-center">
-              <span className="text-gray-500">No image available</span>
-            </div>
+            card.back_image_url ? (
+              <img
+                src={card.back_image_url}
+                alt={card.back_name || 'Back face'}
+                className="w-full h-auto rounded-lg shadow-xl"
+              />
+            ) : (
+              <div className="w-full aspect-[3/4] bg-gray-200 rounded-lg flex items-center justify-center">
+                <span className="text-gray-500">No back image available</span>
+              </div>
+            )
           )}
         </div>
 
         {/* Card Details */}
         <div className="md:w-2/3">
-          <h1 className="text-4xl font-bold mb-4">{card.name}</h1>
+          <h1 className="text-4xl font-bold mb-4">
+            {showingFront ? card.name : (card.back_name || card.name)}
+          </h1>
+
+          {card.is_double_sided && (
+            <div className="mb-4 text-sm text-gray-600">
+              {showingFront ? 'Front Face' : 'Back Face'} • Double-Sided Card
+            </div>
+          )}
 
           <div className="space-y-4 bg-white p-6 rounded-lg shadow-md">
             <div>
               <span className="font-semibold text-lg">Type:</span>
-              <p className="text-gray-700">{card.card_type}</p>
+              <p className="text-gray-700">
+                {showingFront ? card.card_type : (card.back_card_type || card.card_type)}
+              </p>
             </div>
 
             <div>
@@ -94,17 +130,21 @@ function CardDetail({ cardId, onBack }: CardDetailProps) {
               <p className="text-gray-700">{card.mtg_set}</p>
             </div>
 
-            {card.color_identity && (
+            {(showingFront ? card.color_identity : card.back_color_identity) && (
               <div>
                 <span className="font-semibold text-lg">Color Identity:</span>
-                <p className="text-gray-700">{card.color_identity}</p>
+                <p className="text-gray-700">
+                  {showingFront ? card.color_identity : (card.back_color_identity || card.color_identity)}
+                </p>
               </div>
             )}
 
-            {card.text && (
+            {(showingFront ? card.text : card.back_text) && (
               <div>
                 <span className="font-semibold text-lg">Card Text:</span>
-                <p className="text-gray-700 mt-2 whitespace-pre-line">{card.text}</p>
+                <p className="text-gray-700 mt-2 whitespace-pre-line">
+                  {showingFront ? card.text : card.back_text}
+                </p>
               </div>
             )}
           </div>

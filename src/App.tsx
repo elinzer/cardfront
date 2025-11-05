@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Routes, Route, useNavigate, useParams, useLocation } from 'react-router-dom'
 import './App.css'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
@@ -6,44 +7,45 @@ import Auth from './pages/Auth'
 import Cards from './pages/Cards'
 import CardDetail from './pages/CardDetail'
 
-type Page = 'home' | 'auth' | 'cards' | 'card-detail';
-
 function App() {
   const [user, setUser] = useState<{ username: string; token: string } | null>(null)
-  const [currentPage, setCurrentPage] = useState<Page>('home')
-  const [selectedCardId, setSelectedCardId] = useState<number | null>(null)
+  const navigate = useNavigate()
+  const location = useLocation()
 
   const handleAuthSuccess = (token: string, username: string) => {
     setUser({ username, token })
-    setCurrentPage('home')
+    navigate('/')
   }
 
   const handleLogout = () => {
     setUser(null)
     localStorage.removeItem('authToken')
-    setCurrentPage('home')
+    navigate('/')
   }
 
   const handleLoginClick = () => {
-    setCurrentPage('auth')
+    navigate('/auth')
   }
 
   const handleHomeClick = () => {
-    setCurrentPage('home')
+    navigate('/')
   }
 
   const handleCardsClick = () => {
-    setCurrentPage('cards')
+    navigate('/cards')
   }
 
-  const handleCardClick = (cardId: number) => {
-    setSelectedCardId(cardId)
-    setCurrentPage('card-detail')
+  const handleCardClick = (cardId: number, currentPage: number) => {
+    navigate(`/cards/${cardId}`, { state: { fromPage: currentPage } })
   }
 
   const handleBackToCards = () => {
-    setSelectedCardId(null)
-    setCurrentPage('cards')
+    const fromPage = (location.state as { fromPage?: number })?.fromPage
+    if (fromPage) {
+      navigate(`/cards?page=${fromPage}`)
+    } else {
+      navigate('/cards')
+    }
   }
 
   return (
@@ -56,14 +58,25 @@ function App() {
         onCardsClick={handleCardsClick}
       />
 
-      {currentPage === 'home' && <Home onGetStarted={handleLoginClick} />}
-      {currentPage === 'auth' && <Auth onAuthSuccess={handleAuthSuccess} />}
-      {currentPage === 'cards' && <Cards onCardClick={handleCardClick} />}
-      {currentPage === 'card-detail' && selectedCardId && (
-        <CardDetail cardId={selectedCardId} onBack={handleBackToCards} />
-      )}
+      <Routes>
+        <Route path="/" element={<Home onGetStarted={handleLoginClick} />} />
+        <Route path="/auth" element={<Auth onAuthSuccess={handleAuthSuccess} />} />
+        <Route path="/cards" element={<Cards onCardClick={handleCardClick} />} />
+        <Route path="/cards/:cardId" element={<CardDetailWrapper onBack={handleBackToCards} />} />
+      </Routes>
     </div>
   )
+}
+
+// Wrapper component to handle URL params
+function CardDetailWrapper({ onBack }: { onBack: () => void }) {
+  const { cardId } = useParams<{ cardId: string }>()
+
+  if (!cardId) {
+    return <div>Card not found</div>
+  }
+
+  return <CardDetail cardId={parseInt(cardId, 10)} onBack={onBack} />
 }
 
 export default App
